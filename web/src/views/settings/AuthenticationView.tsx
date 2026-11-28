@@ -64,6 +64,7 @@ export default function AuthenticationView({
 
   const [selectedRole, setSelectedRole] = useState<string>();
   const [currentRoleCameras, setCurrentRoleCameras] = useState<string[]>([]);
+  const [currentRoleQuota, setCurrentRoleQuota] = useState<number | undefined>(undefined);
   const [selectedRoleForDelete, setSelectedRoleForDelete] = useState<string>();
 
   useEffect(() => {
@@ -201,8 +202,11 @@ export default function AuthenticationView({
     requires_restart: number;
     config_data: {
       auth: {
-        roles: {
+        roles?: {
           [key: string]: string[] | string;
+        };
+        roles_quota?: {
+          [key: string]: number | string;
         };
       };
     };
@@ -210,13 +214,16 @@ export default function AuthenticationView({
   };
 
   const onCreateRole = useCallback(
-    async (role: string, cameras: string[]) => {
+    async (role: string, cameras: string[], quota?: number) => {
       const configBody: ConfigSetBody = {
         requires_restart: 0,
         config_data: {
           auth: {
             roles: {
               [role]: cameras,
+            },
+            roles_quota: {
+              [role]: quota ?? 0,
             },
           },
         },
@@ -253,7 +260,7 @@ export default function AuthenticationView({
   );
 
   const onEditRoleCameras = useCallback(
-    async (cameras: string[]) => {
+    async (cameras: string[], quota?: number) => {
       if (!selectedRole) return;
       const configBody: ConfigSetBody = {
         requires_restart: 0,
@@ -261,6 +268,9 @@ export default function AuthenticationView({
           auth: {
             roles: {
               [selectedRole]: cameras,
+            },
+            roles_quota: {
+              [selectedRole]: quota ?? 0,
             },
           },
         },
@@ -273,6 +283,7 @@ export default function AuthenticationView({
             setShowEditRole(false);
             setSelectedRole(undefined);
             setCurrentRoleCameras([]);
+            setCurrentRoleQuota(undefined);
             updateConfig();
             toast.success(
               t("roles.toast.success.updateCameras", { role: selectedRole }),
@@ -344,6 +355,9 @@ export default function AuthenticationView({
         config_data: {
           auth: {
             roles: {
+              [role]: "",
+            },
+            roles_quota: {
               [role]: "",
             },
           },
@@ -625,10 +639,11 @@ export default function AuthenticationView({
             <Table>
               <TableHeader className="sticky top-0 bg-muted/50">
                 <TableRow>
-                  <TableHead className="w-[250px]">
+                  <TableHead className="w-[200px]">
                     {t("roles.table.role")}
                   </TableHead>
                   <TableHead>{t("roles.table.cameras")}</TableHead>
+                  <TableHead className="w-[180px]">Cuota Almacenamiento</TableHead>
                   <TableHead className="text-right">
                     {t("roles.table.actions")}
                   </TableHead>
@@ -637,7 +652,7 @@ export default function AuthenticationView({
               <TableBody>
                 {roles.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={3} className="h-24 text-center">
+                    <TableCell colSpan={4} className="h-24 text-center">
                       {t("roles.table.noRoles")}
                     </TableCell>
                   </TableRow>
@@ -676,6 +691,18 @@ export default function AuthenticationView({
                           </div>
                         )}
                       </TableCell>
+                      <TableCell>
+                        {roleData.name === "admin" || roleData.name === "viewer" ? (
+                          <span className="text-xs text-muted-foreground">Sin límite</span>
+                        ) : config?.auth?.roles_quota?.[roleData.name] &&
+                          config.auth.roles_quota[roleData.name] > 0 ? (
+                          <Badge variant="outline" className="text-xs font-mono">
+                            {config.auth.roles_quota[roleData.name]} GB
+                          </Badge>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">Sin límite</span>
+                        )}
+                      </TableCell>
                       <TableCell className="text-right">
                         <TooltipProvider>
                           <div className="flex items-center justify-end gap-2">
@@ -692,6 +719,9 @@ export default function AuthenticationView({
                                           setSelectedRole(roleData.name);
                                           setCurrentRoleCameras(
                                             roleData.cameras,
+                                          );
+                                          setCurrentRoleQuota(
+                                            config?.auth?.roles_quota?.[roleData.name],
                                           );
                                           setShowEditRole(true);
                                         }}
@@ -759,11 +789,13 @@ export default function AuthenticationView({
           config={config}
           role={selectedRole}
           currentCameras={currentRoleCameras}
+          currentQuota={currentRoleQuota}
           onSave={onEditRoleCameras}
           onCancel={() => {
             setShowEditRole(false);
             setSelectedRole(undefined);
             setCurrentRoleCameras([]);
+            setCurrentRoleQuota(undefined);
           }}
         />
       )}

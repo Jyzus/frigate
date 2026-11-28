@@ -60,6 +60,11 @@ class AuthConfig(FrigateBaseModel):
         title="Role mappings",
         description="Map roles to camera lists. An empty list grants access to all cameras for the role.",
     )
+    roles_quota: dict[str, float] = Field(
+        default_factory=dict,
+        title="Role storage quotas",
+        description="Map roles to storage quotas in GB. 0 or unset means no quota limit.",
+    )
     admin_first_time_login: bool | None = Field(
         default=False,
         title="First-time admin flag",
@@ -91,6 +96,15 @@ class AuthConfig(FrigateBaseModel):
                 raise ValueError(
                     f"Role '{role}' has no cameras assigned. Custom roles must have at least one camera."
                 )
+
+        return v
+
+    @field_validator("roles_quota")
+    @classmethod
+    def validate_roles_quota(cls, v: dict[str, float]) -> dict[str, float]:
+        for role, quota in v.items():
+            if quota is not None and quota < 0:
+                raise ValueError(f"Quota for role '{role}' cannot be negative.")
 
         return v
 

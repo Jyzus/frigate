@@ -89,6 +89,7 @@ def require_admin_by_default():
         "/timeline",
         "/timeline/hourly",
         "/recordings/storage",
+        "/recordings/storage/quota",
         "/recordings/summary",
         "/recordings/unavailable",
         "/go2rtc/streams",

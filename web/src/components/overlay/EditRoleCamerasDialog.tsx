@@ -8,12 +8,13 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Switch } from "@/components/ui/switch";
 import ActivityIndicator from "@/components/indicators/activity-indicator";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -32,7 +33,8 @@ type EditRoleCamerasOverlayProps = {
   config: FrigateConfig;
   role: string;
   currentCameras: string[];
-  onSave: (cameras: string[]) => void;
+  currentQuota?: number;
+  onSave: (cameras: string[], quota?: number) => void;
   onCancel: () => void;
 };
 
@@ -41,6 +43,7 @@ export default function EditRoleCamerasDialog({
   config,
   role,
   currentCameras,
+  currentQuota,
   onSave,
   onCancel,
 }: EditRoleCamerasOverlayProps) {
@@ -56,6 +59,7 @@ export default function EditRoleCamerasDialog({
     );
 
   const formSchema = z.object({
+    quota: z.number().min(0, "La cuota no puede ser negativa"),
     cameras: z
       .array(z.string())
       .min(1, t("roles.dialog.form.cameras.required")),
@@ -65,14 +69,24 @@ export default function EditRoleCamerasDialog({
     resolver: zodResolver(formSchema),
     mode: "onChange",
     defaultValues: {
+      quota: currentQuota ?? 0,
       cameras: currentCameras,
     },
   });
 
+  useEffect(() => {
+    if (show) {
+      form.reset({
+        quota: currentQuota ?? 0,
+        cameras: currentCameras,
+      });
+    }
+  }, [show, currentCameras, currentQuota, form]);
+
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      await onSave(values.cameras);
+      await onSave(values.cameras, values.quota);
       form.reset();
     } catch (error) {
       // Error handled in parent
@@ -83,6 +97,7 @@ export default function EditRoleCamerasDialog({
 
   const handleCancel = () => {
     form.reset({
+      quota: currentQuota ?? 0,
       cameras: currentCameras,
     });
     onCancel();
@@ -111,6 +126,36 @@ export default function EditRoleCamerasDialog({
             onSubmit={form.handleSubmit(onSubmit)}
             className="space-y-5 pt-2"
           >
+            <FormField
+              control={form.control}
+              name="quota"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium">
+                    Cuota de Almacenamiento (GB)
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      min={0}
+                      step="any"
+                      placeholder="30"
+                      className="h-10"
+                      {...field}
+                      onChange={(e) => {
+                        const val = parseFloat(e.target.value);
+                        field.onChange(isNaN(val) ? 0 : val);
+                      }}
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-muted-foreground">
+                    Límite en gigabytes asignado a este rol. Al superar el 90% se reciclan automáticamente los videos más antiguos (0 = sin límite).
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
             <div className="space-y-3">
               <div>
                 <FormLabel>{t("roles.dialog.form.cameras.title")}</FormLabel>

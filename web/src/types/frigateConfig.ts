@@ -417,6 +417,9 @@ export interface FrigateConfig {
     roles: {
       [roleName: string]: string[];
     };
+    roles_quota?: {
+      [roleName: string]: number;
+    };
   };
 
   birdseye: BirdseyeConfig;

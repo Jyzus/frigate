@@ -52,6 +52,9 @@ def swap_runtime_config(app: FastAPI, config: FrigateConfig) -> None:
     if app.stats_emitter is not None:
         app.stats_emitter.config = config
 
+    if hasattr(app, "storage_maintainer") and app.storage_maintainer is not None:
+        app.storage_maintainer.config = config
+
     if app.dispatcher is not None:
         app.dispatcher.config = config
 

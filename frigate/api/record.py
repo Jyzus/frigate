@@ -26,7 +26,7 @@ from frigate.api.defs.query.recordings_query_parameters import (
 from frigate.api.defs.response.generic_response import GenericResponse
 from frigate.api.defs.tags import Tags
 from frigate.const import RECORD_DIR
-from frigate.models import Event, Recordings
+from frigate.models import Event, Recordings, User
 from frigate.util.time import get_dst_transitions
 
 logger = logging.getLogger(__name__)
@@ -56,6 +56,77 @@ def get_recordings_storage_usage(request: Request):
             ) * 100
 
     return JSONResponse(content=camera_usages)
+
+
+@router.get("/recordings/storage/quota", dependencies=[Depends(allow_any_authenticated())])
+def get_storage_quota_info(request: Request):
+    """Returns storage quota, usage, and retention estimations for the caller's role."""
+    role = request.headers.get("remote-role", "viewer")
+    username = request.headers.get("remote-user", "anonymous")
+
+    frigate_config = request.app.frigate_config
+    all_camera_names = set(frigate_config.cameras.keys())
+    roles_dict = getattr(frigate_config.auth, "roles", {}) or {}
+    roles_quota = getattr(frigate_config.auth, "roles_quota", {}) or {}
+
+    allowed_cameras = User.get_allowed_cameras(role, roles_dict, all_camera_names)
+    quota_gb = float(roles_quota.get(role, 0.0) or 0.0)
+
+    if allowed_cameras:
+        used_mb = (
+            Recordings.select(fn.SUM(Recordings.segment_size))
+            .where(Recordings.camera << allowed_cameras, Recordings.segment_size != 0)
+            .scalar()
+        ) or 0.0
+    else:
+        used_mb = 0.0
+
+    used_gb = round(used_mb / 1024.0, 2)
+
+    total_bandwidth = 0.0
+    if hasattr(request.app, "storage_maintainer") and request.app.storage_maintainer:
+        camera_stats = request.app.storage_maintainer.camera_storage_stats
+        for cam in allowed_cameras:
+            total_bandwidth += camera_stats.get(cam, {}).get("bandwidth", 0.0)
+
+    total_bandwidth = round(total_bandwidth, 2)
+
+    usage_percent = None
+    remaining_gb = None
+    estimated_hours_continuous = None
+    estimated_days_continuous = None
+    estimated_days_motion = None
+
+    if quota_gb > 0:
+        usage_percent = round((used_gb / quota_gb) * 100.0, 1)
+        remaining_gb = max(0.0, round(quota_gb - used_gb, 2))
+        remaining_mb = remaining_gb * 1024.0
+        if total_bandwidth > 0:
+            estimated_hours_continuous = round(remaining_mb / total_bandwidth, 1)
+            estimated_days_continuous = round(estimated_hours_continuous / 24.0, 1)
+            estimated_days_motion = round(estimated_days_continuous * 3.5, 1)
+        else:
+            estimated_hours_continuous = 0.0
+            estimated_days_continuous = 0.0
+            estimated_days_motion = 0.0
+
+    return JSONResponse(
+        content={
+            "role": role,
+            "username": username,
+            "quota_gb": quota_gb,
+            "used_gb": used_gb,
+            "used_mb": round(used_mb, 1),
+            "usage_percent": usage_percent,
+            "remaining_gb": remaining_gb,
+            "bandwidth_mb_hr": total_bandwidth,
+            "estimated_hours_continuous": estimated_hours_continuous,
+            "estimated_days_continuous": estimated_days_continuous,
+            "estimated_days_motion": estimated_days_motion,
+            "threshold_percent": 90.0,
+            "allowed_cameras": allowed_cameras,
+        }
+    )
 
 
 @router.get("/recordings/summary", dependencies=[Depends(allow_any_authenticated())])

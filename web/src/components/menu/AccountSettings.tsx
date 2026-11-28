@@ -30,6 +30,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import SetPasswordDialog from "../overlay/SetPasswordDialog";
 import { useTranslation } from "react-i18next";
+import StorageQuotaWidget from "@/components/storage/StorageQuotaWidget";
 
 type AccountSettingsProps = {
   className?: string;
@@ -122,6 +123,7 @@ export default function AccountSettings({ className }: AccountSettingsProps) {
               {t("role." + profile?.role) &&
                 `(${t("role." + profile?.role, { ns: "common" })})`}
             </div>
+            <StorageQuotaWidget className="my-1" />
           </DropdownMenuLabel>
 
           <DropdownMenuSeparator className={isDesktop ? "my-2" : "my-2"} />

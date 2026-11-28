@@ -299,4 +299,110 @@ class StorageMaintainer(threading.Thread):
                 )
                 self.reduce_storage_consumption()
 
+            self.check_role_quotas_and_cleanup()
+
         logger.info("Exiting storage maintainer...")
+
+    def check_role_quotas_and_cleanup(self) -> None:
+        """Enforce role-based storage quotas by purging oldest recordings when reaching 90%."""
+        if not hasattr(self.config, "auth") or not self.config.auth:
+            return
+
+        roles_dict = getattr(self.config.auth, "roles", {}) or {}
+        roles_quota = getattr(self.config.auth, "roles_quota", {}) or {}
+
+        for role, quota_gb in roles_quota.items():
+            if not quota_gb or quota_gb <= 0:
+                continue
+
+            cameras = roles_dict.get(role, [])
+            if not cameras:
+                continue
+
+            max_mb = float(quota_gb) * 1024.0
+            threshold_mb = max_mb * 0.90  # 90% preventive recycling threshold
+
+            used_mb = (
+                Recordings.select(fn.SUM(Recordings.segment_size))
+                .where(Recordings.camera << cameras, Recordings.segment_size != 0)
+                .scalar()
+            ) or 0.0
+
+            if used_mb >= threshold_mb:
+                reclaim_target_mb = (used_mb - threshold_mb) + (max_mb * 0.05)
+                logger.info(
+                    f"Role '{role}' storage ({used_mb:.1f} MB) reached 90% of {quota_gb} GB quota ({threshold_mb:.1f} MB). "
+                    f"Cleaning {reclaim_target_mb:.1f} MB of oldest recordings."
+                )
+
+                recordings = (
+                    Recordings.select(
+                        Recordings.id,
+                        Recordings.camera,
+                        Recordings.start_time,
+                        Recordings.end_time,
+                        Recordings.segment_size,
+                        Recordings.path,
+                    )
+                    .where(Recordings.camera << cameras)
+                    .order_by(Recordings.start_time.asc())
+                    .namedtuples()
+                    .iterator()
+                )
+
+                deleted_recordings = []
+                deleted_size = 0.0
+                for recording in recordings:
+                    if deleted_size >= reclaim_target_mb:
+                        break
+
+                    try:
+                        clear_and_unlink(Path(recording.path), missing_ok=False)
+                        deleted_recordings.append(recording)
+                        deleted_size += recording.segment_size
+                    except FileNotFoundError:
+                        pass
+
+                if deleted_recordings:
+                    max_deletes = 100000
+                    camera_recordings: dict[str, dict[str, float]] = {}
+                    for recording in deleted_recordings:
+                        if recording.camera not in camera_recordings:
+                            camera_recordings[recording.camera] = {
+                                "min_start": recording.start_time,
+                                "max_end": recording.end_time,
+                            }
+                        else:
+                            camera_recordings[recording.camera]["min_start"] = min(
+                                camera_recordings[recording.camera]["min_start"],
+                                recording.start_time,
+                            )
+                            camera_recordings[recording.camera]["max_end"] = max(
+                                camera_recordings[recording.camera]["max_end"],
+                                recording.end_time,
+                            )
+
+                    events_to_update = []
+                    for cam, time_range in camera_recordings.items():
+                        overlapping = Event.select(Event.id).where(
+                            Event.camera == cam,
+                            Event.has_clip == True,
+                            Event.start_time < time_range["max_end"],
+                            Event.end_time > time_range["min_start"],
+                        )
+                        for ev in overlapping:
+                            events_to_update.append(ev.id)
+
+                    if events_to_update:
+                        for i in range(0, len(events_to_update), max_deletes):
+                            batch = events_to_update[i : i + max_deletes]
+                            Event.update(has_clip=False).where(Event.id << batch).execute()
+
+                    del_ids = [r.id for r in deleted_recordings]
+                    for i in range(0, len(del_ids), max_deletes):
+                        batch = del_ids[i : i + max_deletes]
+                        Recordings.delete().where(Recordings.id << batch).execute()
+
+                    logger.info(
+                        f"Role '{role}' quota maintenance: cleaned up {deleted_size:.2f} MB across {len(deleted_recordings)} segments."
+                    )

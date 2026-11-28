@@ -40,7 +40,7 @@ import {
 type CreateRoleOverlayProps = {
   show: boolean;
   config: FrigateConfig;
-  onCreate: (role: string, cameras: string[]) => void;
+  onCreate: (role: string, cameras: string[], quota?: number) => void;
   onCancel: () => void;
 };
 
@@ -73,6 +73,7 @@ export default function CreateRoleDialog({
       .refine((role) => !existingRoles.includes(role), {
         message: t("roles.dialog.form.role.roleExists"),
       }),
+    quota: z.number().min(0, "La cuota no puede ser negativa"),
     cameras: z
       .array(z.string())
       .min(1, t("roles.dialog.form.cameras.required")),
@@ -83,6 +84,7 @@ export default function CreateRoleDialog({
     mode: "onChange",
     defaultValues: {
       role: "",
+      quota: 30,
       cameras: [],
     },
   });
@@ -90,7 +92,7 @@ export default function CreateRoleDialog({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      await onCreate(values.role, values.cameras);
+      await onCreate(values.role, values.cameras, values.quota);
       form.reset();
     } catch (error) {
       // Error handled in parent
@@ -103,6 +105,7 @@ export default function CreateRoleDialog({
     if (!show) {
       form.reset({
         role: "",
+        quota: 30,
         cameras: [],
       });
     }
@@ -111,6 +114,7 @@ export default function CreateRoleDialog({
   const handleCancel = () => {
     form.reset({
       role: "",
+      quota: 30,
       cameras: [],
     });
     onCancel();
@@ -159,6 +163,36 @@ export default function CreateRoleDialog({
                   </FormControl>
                   <FormDescription className="text-xs text-muted-foreground">
                     {t("roles.dialog.form.role.desc")}
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="quota"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium">
+                    Cuota de Almacenamiento (GB)
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      min={0}
+                      step="any"
+                      placeholder="30"
+                      className="h-10"
+                      {...field}
+                      onChange={(e) => {
+                        const val = parseFloat(e.target.value);
+                        field.onChange(isNaN(val) ? 0 : val);
+                      }}
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-muted-foreground">
+                    Límite en gigabytes asignado a este rol. El sistema reciclará preventivamente las grabaciones más antiguas al 90%.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

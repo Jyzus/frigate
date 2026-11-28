@@ -16,6 +16,7 @@ import { FaCheck } from "react-icons/fa";
 import { IoIosWarning } from "react-icons/io";
 import { MdCircle } from "react-icons/md";
 import { Link } from "react-router-dom";
+import { StorageQuotaStatusbarBadge } from "@/components/storage/StorageQuotaWidget";
 
 export default function Statusbar() {
   const { t } = useTranslation(["views/system"]);
@@ -186,6 +187,7 @@ export default function Statusbar() {
           ))}
       </div>
       <div className="no-scrollbar flex h-full max-w-[50%] items-center gap-2 overflow-x-auto">
+        <StorageQuotaStatusbarBadge />
         {Object.entries(messages).length === 0 ? (
           <div className="flex items-center gap-2 text-sm">
             <FaCheck className="size-3 text-green-500" />
