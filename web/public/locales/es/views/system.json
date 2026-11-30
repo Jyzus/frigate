@@ -1,15 +1,15 @@
 {
   "documentTitle": {
-    "storage": "Estadísticas de almacenamiento - Frigate",
-    "general": "Estadísticas generales - Frigate",
+    "storage": "Estadísticas de almacenamiento - Tyto",
+    "general": "Estadísticas generales - Tyto",
     "logs": {
-      "frigate": "Registros de Frigate - Frigate",
-      "go2rtc": "Registros de Go2RTC - Frigate",
-      "nginx": "Registros de Nginx - Frigate",
+      "frigate": "Registros de Frigate - Tyto",
+      "go2rtc": "Registros de Go2RTC - Tyto",
+      "nginx": "Registros de Nginx - Tyto",
       "websocket": "Mensajes Logs - Frigata"
     },
-    "cameras": "Estadísticas de cámaras - Frigate",
-    "enrichments": "Estadísticas de Enriquecimientos - Frigate"
+    "cameras": "Estadísticas de cámaras - Tyto",
+    "enrichments": "Estadísticas de Enriquecimientos - Tyto"
   },
   "logs": {
     "copy": {

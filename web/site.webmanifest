@@ -1,6 +1,6 @@
 {
-  "name": "Frigate",
-  "short_name": "Frigate",
+  "name": "Tyto",
+  "short_name": "Tyto",
   "start_url": "/BASE_PATH/",
   "icons": [
     {
@@ -28,7 +28,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#09090B",
+  "background_color": "#09090B",
   "display": "standalone"
 }

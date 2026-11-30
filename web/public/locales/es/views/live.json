@@ -1,8 +1,8 @@
 {
   "documentTitle": {
-    "default": "En vivo - Frigate"
+    "default": "En vivo - Tyto"
   },
-  "documentTitle.withCamera": "{{camera}} - Directo - Frigate",
+  "documentTitle.withCamera": "{{camera}} - Directo - Tyto",
   "twoWayTalk": {
     "enable": "Habilitar conversación bidireccional",
     "disable": "Deshabilitar conversación bidireccional"

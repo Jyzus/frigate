@@ -55,7 +55,7 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 function updateThemeMetaTags(theme: ActiveTheme): void {
   const isDark = theme === "dark";
   const metaDefinitions = [
-    { name: "theme-color", content: isDark ? "#000000" : "#ffffff" },
+    { name: "theme-color", content: isDark ? "#09090B" : "#ffffff" },
     {
       name: "apple-mobile-web-app-status-bar-style",
       content: isDark ? "black" : "default",

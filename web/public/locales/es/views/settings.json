@@ -1,23 +1,23 @@
 {
   "documentTitle": {
-    "masksAndZones": "Editor de máscaras y zonas - Frigate",
-    "object": "Depurar - Frigate",
-    "default": "Configuración - Frigate",
-    "authentication": "Configuración de autenticación - Frigate",
-    "camera": "Configuración de cámara - Frigate",
-    "motionTuner": "Ajuste de movimiento - Frigate",
-    "classification": "Configuración de clasificación - Frigate",
-    "general": "Configuración de la interfaz - Frigate",
-    "frigatePlus": "Configuración de Frigate+ - Frigate",
-    "notifications": "Configuración de Notificaciones - Frigate",
-    "enrichments": "Configuración de Análisis Avanzado - Frigate",
-    "cameraManagement": "Administrar Cámaras - Frigate",
-    "cameraReview": "Revisar Configuración de Cámaras - Frigate",
-    "globalConfig": "Configuración Global - Frigate",
-    "cameraConfig": "Configuración de Cámara - Frigate",
-    "maintenance": "Mantenimiento - Frigate",
-    "profiles": "Perfiles - Frigate",
-    "detectorsAndModel": "Detectores y modelo - Frigate"
+    "masksAndZones": "Editor de máscaras y zonas - Tyto",
+    "object": "Depurar - Tyto",
+    "default": "Configuración - Tyto",
+    "authentication": "Configuración de autenticación - Tyto",
+    "camera": "Configuración de cámara - Tyto",
+    "motionTuner": "Ajuste de movimiento - Tyto",
+    "classification": "Configuración de clasificación - Tyto",
+    "general": "Configuración de la interfaz - Tyto",
+    "frigatePlus": "Configuración de Frigate+ - Tyto",
+    "notifications": "Configuración de Notificaciones - Tyto",
+    "enrichments": "Configuración de Análisis Avanzado - Tyto",
+    "cameraManagement": "Administrar Cámaras - Tyto",
+    "cameraReview": "Revisar Configuración de Cámaras - Tyto",
+    "globalConfig": "Configuración Global - Tyto",
+    "cameraConfig": "Configuración de Cámara - Tyto",
+    "maintenance": "Mantenimiento - Tyto",
+    "profiles": "Perfiles - Tyto",
+    "detectorsAndModel": "Detectores y modelo - Tyto"
   },
   "menu": {
     "cameras": "Configuración de Cámara",
@@ -394,7 +394,7 @@
         "inputPlaceHolder": "Introduce un nombre…",
         "tips": "El nombre debe tener al menos 2 caracteres, al menos 1 letra y no debe coincidir con el nombre de una cámara ni de otra zona."
       },
-      "documentTitle": "Editar Zona - Frigate",
+      "documentTitle": "Editar Zona - Tyto",
       "clickDrawPolygon": "Haz clic para dibujar un polígono en la imagen.",
       "speedEstimation": {
         "desc": "Habilitar la estimación de velocidad para objetos en esta zona. La zona debe tener exactamente 4 puntos.",
@@ -462,7 +462,7 @@
           "title": "{{polygonName}} ha sido guardado."
         }
       },
-      "documentTitle": "Editar Máscara de Movimiento - Frigate",
+      "documentTitle": "Editar Máscara de Movimiento - Tyto",
       "point_one": "{{count}} punto",
       "point_many": "{{count}} puntos",
       "point_other": "{{count}} puntos",
@@ -475,7 +475,7 @@
     },
     "objectMasks": {
       "label": "Máscaras de Objetos",
-      "documentTitle": "Editar Máscara de Objetos - Frigate",
+      "documentTitle": "Editar Máscara de Objetos - Tyto",
       "desc": {
         "documentation": "Documentación",
         "title": "Las máscaras de filtro de objetos se utilizan para descartar falsos positivos de un tipo de objeto específico según su ubicación."

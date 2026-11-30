@@ -3,10 +3,32 @@ import { cn } from "@/lib/utils";
 type LogoProps = {
   className?: string;
 };
+
+/** Official Tyto Wing Shield vector emblem (Amber Iris). */
 export default function Logo({ className }: LogoProps) {
   return (
-    <svg viewBox="0 0 512 512" className={cn("fill-current", className)}>
-      <path d="M130 446.5C131.6 459.3 145 468 137 470C129 472 94 406.5 86 378.5C78 350.5 73.5 319 75.5 301C77.4999 283 181 255 181 247.5C181 240 147.5 247 146 241C144.5 235 171.3 238.6 178.5 229C189.75 214 204 216.5 213 208.5C222 200.5 233 170 235 157C237 144 215 129 209 119C203 109 222 102 268 83C314 64 460 22 462 27C464 32 414 53 379 66C344 79 287 104 287 111C287 118 290 123.5 288 139.5C286 155.5 285.76 162.971 282 173.5C279.5 180.5 277 197 282 212C286 224 299 233 305 235C310 235.333 323.8 235.8 339 235C358 234 385 236 385 241C385 246 344 243 344 250C344 257 386 249 385 256C384 263 350 260 332 260C317.6 260 296.333 259.333 287 256L285 263C281.667 263 274.7 265 267.5 265C258.5 265 258 268 241.5 268C225 268 230 267 215 266C200 265 144 308 134 322C124 336 130 370 130 385.5C130 399.428 128 430.5 130 446.5Z" />
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 256 256"
+      fill="none"
+      className={cn("text-foreground", className)}
+      aria-label="Tyto"
+    >
+      <title>Tyto</title>
+      <path
+        d="M36 62 L116 108 V156 L36 110 Z M220 62 L140 108 V156 L220 110 Z"
+        fill="currentColor"
+      />
+      <path
+        d="M80 154 L128 182 L176 154 V190 L128 218 L80 190 Z"
+        className="fill-[#D97706] dark:fill-[#F59E0B]"
+      />
+      <circle
+        cx="128"
+        cy="64"
+        r="24"
+        className="fill-[#D97706] dark:fill-[#F59E0B]"
+      />
     </svg>
   );
 }

@@ -1,14 +1,14 @@
 {
   "documentTitle": {
-    "cameras": "Cameras Stats - Frigate",
-    "storage": "Storage Stats - Frigate",
-    "general": "General Stats - Frigate",
-    "enrichments": "Enrichments Stats - Frigate",
+    "cameras": "Cameras Stats - Tyto",
+    "storage": "Storage Stats - Tyto",
+    "general": "General Stats - Tyto",
+    "enrichments": "Enrichments Stats - Tyto",
     "logs": {
-      "frigate": "Frigate Logs - Frigate",
-      "go2rtc": "Go2RTC Logs - Frigate",
-      "nginx": "Nginx Logs - Frigate",
-      "websocket": "Messages Logs - Frigate"
+      "frigate": "Frigate Logs - Tyto",
+      "go2rtc": "Go2RTC Logs - Tyto",
+      "nginx": "Nginx Logs - Tyto",
+      "websocket": "Messages Logs - Tyto"
     }
   },
   "title": "System",

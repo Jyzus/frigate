@@ -78,8 +78,8 @@
     --ring: hsla(0, 0%, 25%, 0%);
     --ring: 0 0% 25% 0%;
 
-    --selected: hsl(228, 89%, 63%);
-    --selected: 228 89% 63%;
+    --selected: hsl(32, 95%, 44%);
+    --selected: 32 95% 44%;
 
     --selected-foreground: hsl(0 0% 100%);
     --selected-foreground: 0 0% 100%;
@@ -104,44 +104,44 @@
   }
 
   .dark {
-    --background: hsl(0, 0, 0%);
-    --background: 0 0% 0%;
+    --background: hsl(240, 10%, 3.9%);
+    --background: 240 10% 3.9%;
 
-    --background-alt: hsl(0, 0, 9%);
-    --background-alt: 0 0% 9%;
+    --background-alt: hsl(240, 6%, 10%);
+    --background-alt: 240 6% 10%;
 
-    --foreground: hsl(0, 0%, 100%);
-    --foreground: 0, 0%, 100%;
+    --foreground: hsl(0, 0%, 98%);
+    --foreground: 0 0% 98%;
 
-    --card: hsl(0, 0%, 12%);
-    --card: 0, 0%, 12%;
+    --card: hsl(240, 5%, 12%);
+    --card: 240 5% 12%;
 
-    --card-foreground: hsl(210, 40%, 98%);
-    --card-foreground: 210 40% 98%;
+    --card-foreground: hsl(0, 0%, 98%);
+    --card-foreground: 0 0% 98%;
 
-    --popover: hsl(0, 0%, 15%);
-    --popover: 0, 0%, 15%;
+    --popover: hsl(240, 6%, 13%);
+    --popover: 240 6% 13%;
 
     --popover-foreground: hsl(0, 0%, 98%);
     --popover-foreground: 0 0% 98%;
 
-    --primary: hsl(0, 0%, 91%);
-    --primary: 0 0% 91%;
+    --primary: hsl(0, 0%, 94%);
+    --primary: 0 0% 94%;
 
-    --primary-variant: hsl(0, 0%, 64%);
-    --primary-variant: 0 0% 64%;
+    --primary-variant: hsl(38, 92%, 50%);
+    --primary-variant: 38 92% 50%;
 
-    --primary-foreground: hsl(0, 0%, 9%);
-    --primary-foreground: 0 0% 9%;
+    --primary-foreground: hsl(240, 10%, 3.9%);
+    --primary-foreground: 240 10% 3.9%;
 
-    --secondary: hsl(0, 0%, 15%);
-    --secondary: 0 0% 15%;
+    --secondary: hsl(240, 5%, 16%);
+    --secondary: 240 5% 16%;
 
-    --secondary-foreground: hsl(0, 0%, 42%);
-    --secondary-foreground: 0 0% 42%;
+    --secondary-foreground: hsl(240, 5%, 65%);
+    --secondary-foreground: 240 5% 65%;
 
-    --secondary-highlight: hsl(0, 0%, 25%);
-    --secondary-highlight: 0 0% 25%;
+    --secondary-highlight: hsl(240, 5%, 24%);
+    --secondary-highlight: 240 5% 24%;
 
     --neutral: hsl(0, 0%, 55.1%);
     --neutral: 0 0% 55.1%;
@@ -149,17 +149,17 @@
     --neutral_variant: hsl(0, 0%, 42.2%);
     --neutral_variant: 0 0% 42.2%;
 
-    --muted: hsl(0, 0%, 12%);
-    --muted: 0 0% 12%;
+    --muted: hsl(240, 5%, 15%);
+    --muted: 240 5% 15%;
 
-    --muted-foreground: hsl(0, 0%, 42%);
-    --muted-foreground: 0 0% 42%;
+    --muted-foreground: hsl(240, 5%, 65%);
+    --muted-foreground: 240 5% 65%;
 
-    --accent: hsl(0, 0%, 19%);
-    --accent: 0 0% 19%;
+    --accent: hsl(240, 5%, 19%);
+    --accent: 240 5% 19%;
 
-    --accent-foreground: hsl(210, 40%, 95%);
-    --accent-foreground: 210 40% 95%;
+    --accent-foreground: hsl(0, 0%, 98%);
+    --accent-foreground: 0 0% 98%;
 
     --destructive: hsl(0, 62.8%, 30.6%);
     --destructive: 0 62.8% 30.6%;
@@ -173,13 +173,19 @@
     --warning-foreground: hsl(32, 100%, 74%);
     --warning-foreground: 32 100% 74%;
 
-    --border: hsl(0, 0%, 32%);
-    --border: 0 0% 32%;
+    --border: hsl(240, 5%, 24%);
+    --border: 240 5% 24%;
 
-    --input: hsl(0, 0%, 5%);
-    --input: 0 0% 25%;
+    --input: hsl(240, 5%, 24%);
+    --input: 240 5% 24%;
 
-    --ring: hsla(0, 0%, 25%, 0%);
-    --ring: 0 0% 25% 0%;
+    --ring: hsl(38, 92%, 50%);
+    --ring: 38 92% 50%;
+
+    --selected: hsl(38, 92%, 50%);
+    --selected: 38 92% 50%;
+
+    --selected-foreground: hsl(240, 10%, 3.9%);
+    --selected-foreground: 240 10% 3.9%;
   }
 }
