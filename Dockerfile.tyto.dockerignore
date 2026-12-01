@@ -1,0 +1,16 @@
+.git
+docs/
+config/
+*.pyc
+__pycache__/
+.mypy_cache/
+*.swp
+debug
+core
+*.mp4
+*.jpg
+*.db
+*.db-*
+web/dist/
+web/node_modules/
+web/.npm
