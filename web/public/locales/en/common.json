@@ -1,7 +1,7 @@
 {
   "time": {
     "untilForTime": "Until {{time}}",
-    "untilForRestart": "Until Frigate restarts.",
+    "untilForRestart": "Until Tyto restarts.",
     "untilRestart": "Until restart",
     "never": "Never",
     "ago": "{{timeAgo}} ago",
@@ -112,7 +112,7 @@
   },
   "field": {
     "optional": "Optional",
-    "internalID": "The Internal ID Frigate uses in the configuration and database"
+    "internalID": "The Internal ID Tyto uses in the configuration and database"
   },
   "button": {
     "add": "Add",
@@ -238,14 +238,14 @@
       "nord": "Nord",
       "red": "Red",
       "highcontrast": "High Contrast",
-      "default": "Default"
+      "default": "Tyto (Amber Iris)"
     },
     "help": "Help",
     "documentation": {
       "title": "Documentation",
-      "label": "Frigate documentation"
+      "label": "Tyto documentation"
     },
-    "restart": "Restart Frigate",
+    "restart": "Restart Tyto",
     "live": {
       "title": "Live",
       "allCameras": "All Cameras",
@@ -288,7 +288,7 @@
     "title": "Role",
     "admin": "Admin",
     "viewer": "Viewer",
-    "desc": "Admins have full access to all features in the Frigate UI. Viewers are limited to viewing cameras, review items, and historical footage in the UI."
+    "desc": "Admins have full access to all features in the Tyto UI. Viewers are limited to viewing cameras, review items, and historical footage in the UI."
   },
   "pagination": {
     "label": "pagination",

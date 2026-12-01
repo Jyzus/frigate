@@ -13,7 +13,8 @@ import { useTranslation } from "react-i18next";
 
 const variants = {
   primary: {
-    active: "font-bold text-white bg-selected hover:bg-selected/80",
+    active:
+      "font-bold text-selected-foreground bg-selected hover:bg-selected/80",
     inactive: "text-secondary-foreground bg-secondary hover:bg-muted",
   },
   secondary: {

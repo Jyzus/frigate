@@ -43,7 +43,7 @@ type ThemeProviderState = {
 };
 
 const initialState: ThemeProviderState = {
-  theme: "system",
+  theme: "dark",
   systemTheme: undefined,
   colorScheme: "theme-default",
   setTheme: () => null,
@@ -80,7 +80,7 @@ function updateThemeMetaTags(theme: ActiveTheme): void {
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
+  defaultTheme = "dark",
   defaultColorScheme = "theme-default",
   storageKey = "frigate-ui-theme",
   ...props
@@ -88,6 +88,9 @@ export function ThemeProvider({
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const storedData = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      if (!storedData.tytoBrandV1) {
+        return defaultTheme;
+      }
       return storedData.theme || defaultTheme;
     } catch (error) {
       // eslint-disable-next-line no-console
@@ -99,6 +102,17 @@ export function ThemeProvider({
   const [colorScheme, setColorScheme] = useState<ColorScheme>(() => {
     try {
       const storedData = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      if (!storedData.tytoBrandV1) {
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify({
+            theme: defaultTheme,
+            colorScheme: defaultColorScheme,
+            tytoBrandV1: true,
+          }),
+        );
+        return defaultColorScheme;
+      }
       return storedData.colorScheme === "default"
         ? defaultColorScheme
         : storedData.colorScheme || defaultColorScheme;
@@ -149,11 +163,17 @@ export function ThemeProvider({
     systemTheme,
     colorScheme,
     setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, JSON.stringify({ theme, colorScheme }));
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify({ theme, colorScheme, tytoBrandV1: true }),
+      );
       setTheme(theme);
     },
     setColorScheme: (colorScheme: ColorScheme) => {
-      localStorage.setItem(storageKey, JSON.stringify({ theme, colorScheme }));
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify({ theme, colorScheme, tytoBrandV1: true }),
+      );
       setColorScheme(colorScheme);
     },
   };

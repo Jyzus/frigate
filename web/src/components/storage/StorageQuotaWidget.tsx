@@ -64,8 +64,11 @@ export default function StorageQuotaWidget({ className }: { className?: string }
         value={percent}
         className={cn(
           "h-2",
-          isCritical && "[&>div]:bg-destructive",
-          isWarning && "[&>div]:bg-orange-500",
+          isCritical
+            ? "[&>div]:bg-destructive"
+            : isWarning
+              ? "[&>div]:bg-orange-500"
+              : "[&>div]:bg-selected",
         )}
       />
 
@@ -76,17 +79,17 @@ export default function StorageQuotaWidget({ className }: { className?: string }
 
       <div className="mt-1 grid grid-cols-2 gap-1.5 border-t border-border/40 pt-1.5 text-[10px] text-muted-foreground">
         <div className="flex items-center gap-1">
-          <LuActivity className="size-3 text-primary/70" />
+          <LuActivity className="size-3 text-[#06B6D4]" />
           <span>{quota.bandwidth_mb_hr} MB/h</span>
         </div>
         <div className="flex items-center gap-1">
-          <LuClock className="size-3 text-primary/70" />
+          <LuClock className="size-3 text-selected" />
           <span>~{quota.estimated_days_motion ?? 0}d eventos</span>
         </div>
       </div>
 
       <div className="flex items-center gap-1 text-[9px] text-muted-foreground/80">
-        <LuShieldCheck className="size-3 text-primary/70" />
+        <LuShieldCheck className="size-3 text-[#06B6D4]" />
         <span>Reciclaje FIFO preventivo activo (90%)</span>
       </div>
     </div>
